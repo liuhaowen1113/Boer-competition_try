@@ -1,0 +1,651 @@
+{
+  "schema": "pdfstruct/1.0",
+  "case_id": "demo-2col",
+  "status": "ok",
+  "input": {
+    "file": "probe-two-column.pdf",
+    "pages": 2,
+    "backend": "pymupdf",
+    "text_layer": true,
+    "chars_total": 2051
+  },
+  "document": {
+    "title": "Two-Column Layout Probe: A Synthetic Paper for Parser Testing",
+    "authors": "A. Author, B. Author and C. Author",
+    "affiliations": null,
+    "abstract": "This synthetic document exists only to exercise a PDF layout parser. It contains a two-column body, numbered section headings, a ruled table with a header row and merged spanning cells, inline Greek symbols such as α, β and λ, a numbered equation, figure and table captions, a footnote marker and a reference list."
+  },
+  "sections": [
+    {
+      "index": 0,
+      "level": 1,
+      "number": "1",
+      "title": "Introduction",
+      "page": 2,
+      "bbox": [
+        56.8,
+        57.21,
+        131.07,
+        70.49
+      ],
+      "char_count": 561,
+      "paragraphs": [
+        {
+          "text": "Reading order in multi-column papers is a classic failure mode: naive extractors concatenate the left and right columns line by line, producing sentences that jump across the gutter. A parser that clusters text into column bands first, then sorts by vertical position inside each band, keeps the logical flow intact.",
+          "page": 2,
+          "bbox": [
+            56.8,
+            82.99,
+            292.88,
+            160.31
+          ],
+          "lines": 6,
+          "size": 10.0
+        },
+        {
+          "text": "Page furniture is the second failure mode. Running headers, running footers and page numbers must be detected and excluded from the body stream, otherwise they leak into sentences at every page boundary and inflate the extracted character count.",
+          "page": 2,
+          "bbox": [
+            56.8,
+            172.49,
+            292.88,
+            236.56
+          ],
+          "lines": 5,
+          "size": 10.0
+        }
+      ]
+    },
+    {
+      "index": 1,
+      "level": 1,
+      "number": "2",
+      "title": "Method",
+      "page": 2,
+      "bbox": [
+        56.8,
+        248.81,
+        105.75,
+        262.09
+      ],
+      "char_count": 406,
+      "paragraphs": [
+        {
+          "text": "We model each page as a set of text runs with bounding boxes. Runs are grouped into lines by vertical overlap, lines into blocks by horizontal adjacency, and blocks into column bands by the horizontal gap histogram. The residual entropy of the coefficient vector α is reported in equation (1), where λ denotes the regularisation weight.",
+          "page": 2,
+          "bbox": [
+            56.8,
+            274.59,
+            286.27,
+            351.91
+          ],
+          "lines": 6,
+          "size": 10.0
+        },
+        {
+          "text": "Parameter Value Column count 2 Gutter width 12.5 Regularisation λ 0.03",
+          "page": 2,
+          "bbox": [
+            56.8,
+            459.49,
+            247.97,
+            506.71
+          ],
+          "lines": 4,
+          "size": 10.0
+        }
+      ]
+    },
+    {
+      "index": 2,
+      "level": 1,
+      "number": "3",
+      "title": "Results",
+      "page": 2,
+      "bbox": [
+        56.8,
+        531.01,
+        103.1,
+        544.29
+      ],
+      "char_count": 399,
+      "paragraphs": [
+        {
+          "text": "The parser recovers 98.7% of body characters on the synthetic corpus. Figure 1 shows the recovery rate as a function of page skew, and the curve stays flat up to two degrees.",
+          "page": 2,
+          "bbox": [
+            56.8,
+            556.79,
+            282.63,
+            607.61
+          ],
+          "lines": 4,
+          "size": 10.0
+        },
+        {
+          "text": "Two residual errors remain: hyphenated line breaks inside long compounds, and superscript citation markers that are typeset as separate runs. Both are recoverable with a dictionary pass and a font-size threshold respectively.",
+          "page": 2,
+          "bbox": [
+            56.8,
+            641.69,
+            288.97,
+            692.51
+          ],
+          "lines": 4,
+          "size": 10.0
+        }
+      ]
+    },
+    {
+      "index": 3,
+      "level": 1,
+      "number": "4",
+      "title": "Conclusion",
+      "page": 2,
+      "bbox": [
+        56.8,
+        704.76,
+        123.08,
+        718.04
+      ],
+      "char_count": 0,
+      "paragraphs": []
+    },
+    {
+      "index": 4,
+      "level": 2,
+      "number": null,
+      "title": "Column-aware ordering plus furniture removal is sufficient",
+      "page": 2,
+      "bbox": [
+        316.1,
+        57.14,
+        553.0,
+        68.21
+      ],
+      "char_count": 108,
+      "paragraphs": [
+        {
+          "text": "for a large class of two-column scientific PDFs, and the same machinery generalises to three-column layouts.",
+          "page": 2,
+          "bbox": [
+            316.1,
+            70.39,
+            538.57,
+            94.71
+          ],
+          "lines": 2,
+          "size": 10.0
+        }
+      ]
+    },
+    {
+      "index": 5,
+      "level": 1,
+      "number": null,
+      "title": "References",
+      "page": 2,
+      "bbox": [
+        316.1,
+        106.89,
+        360.44,
+        117.96
+      ],
+      "char_count": 0,
+      "paragraphs": []
+    }
+  ],
+  "tables": [
+    {
+      "bbox": [
+        56.79999923706055,
+        459.489990234375,
+        247.97000122070312,
+        506.7099914550781
+      ],
+      "rows": [
+        [
+          "Parameter",
+          "Value"
+        ],
+        [
+          "Column count",
+          "2"
+        ],
+        [
+          "Gutter width",
+          "12.5"
+        ],
+        [
+          "Regularisation λ",
+          "0.03"
+        ]
+      ],
+      "header": [
+        "Parameter",
+        "Value"
+      ],
+      "n_rows": 4,
+      "n_cols": 2,
+      "page": 2,
+      "detected_by": "heuristic-rows"
+    }
+  ],
+  "figures": [
+    {
+      "caption": "Figure 1: Character recovery rate versus page skew.",
+      "label": "Figure 1",
+      "page": 2,
+      "bbox": [
+        81.0,
+        619.73,
+        271.76,
+        629.69
+      ],
+      "block": 14
+    }
+  ],
+  "table_captions": [
+    {
+      "caption": "Table 1 summarises the synthetic parameters. Column three is intentionally sparse, which is the geometry that confuses naive cell reconstruction.",
+      "label": "Table 1",
+      "page": 2,
+      "bbox": [
+        56.8,
+        387.34,
+        277.31,
+        424.91
+      ],
+      "block": 9
+    },
+    {
+      "caption": "Table 1: Synthetic parameters used by the layout probe.",
+      "label": "Table 1",
+      "page": 2,
+      "bbox": [
+        75.6,
+        437.03,
+        277.11,
+        446.99
+      ],
+      "block": 10
+    }
+  ],
+  "equations": [
+    {
+      "text": "E(α) = Σᵢ ‖yᵢ − Xᵢα‖² + λ‖α‖₁ (1)",
+      "number": "1",
+      "page": 2,
+      "bbox": [
+        101.7,
+        364.09,
+        251.15,
+        375.16
+      ],
+      "block": 8
+    }
+  ],
+  "references": [
+    {
+      "text": "[1] Author A. A synthetic reference about PDF parsing. J. Test, 2024.",
+      "page": 2,
+      "bbox": [
+        330.25,
+        130.14,
+        552.77,
+        154.46
+      ],
+      "block": 20
+    },
+    {
+      "text": "[2] Author B. Reading order restoration. Proc. Synth., 2023.",
+      "page": 2,
+      "bbox": [
+        330.25,
+        166.64,
+        545.6,
+        190.96
+      ],
+      "block": 21
+    }
+  ],
+  "furniture": [],
+  "layout": {
+    "body_font_size": 10.0,
+    "columns_per_page": {
+      "1": [
+        [
+          56.8,
+          539.0
+        ]
+      ],
+      "2": [
+        [
+          56.8,
+          282.5
+        ],
+        [
+          316.1,
+          553.0
+        ]
+      ]
+    },
+    "reading_order": "column bands, full-width separators split regions"
+  },
+  "coverage": {
+    "chars_total": 2051,
+    "chars_in_blocks": 2051,
+    "pages": [
+      {
+        "page": 1,
+        "chars": 352,
+        "chars_in_blocks": 352
+      },
+      {
+        "page": 2,
+        "chars": 1699,
+        "chars_in_blocks": 1699
+      }
+    ],
+    "ratio": 1.0
+  },
+  "evidence": {
+    "page_number_base": 1,
+    "bbox_format": "pdf points, origin top-left, [x0, y0, x1, y1]",
+    "block_unit": "one contiguous run of lines in one column"
+  },
+  "contract": {
+    "title": "Two-Column Layout Probe: A Synthetic Paper for Parser Testing",
+    "authors": "A. Author, B. Author and C. Author",
+    "abstract": "This synthetic document exists only to exercise a PDF layout parser. It contains a two-column body, numbered section headings, a ruled table with a header row and merged spanning cells, inline Greek symbols such as α, β and λ, a numbered equation, figure and table captions, a footnote marker and a reference list.",
+    "sections": [
+      {
+        "index": 0,
+        "level": 1,
+        "number": "1",
+        "title": "Introduction",
+        "page": 2,
+        "bbox": [
+          56.8,
+          57.21,
+          131.07,
+          70.49
+        ],
+        "char_count": 561,
+        "paragraphs": [
+          {
+            "text": "Reading order in multi-column papers is a classic failure mode: naive extractors concatenate the left and right columns line by line, producing sentences that jump across the gutter. A parser that clusters text into column bands first, then sorts by vertical position inside each band, keeps the logical flow intact.",
+            "page": 2,
+            "bbox": [
+              56.8,
+              82.99,
+              292.88,
+              160.31
+            ],
+            "lines": 6,
+            "size": 10.0
+          },
+          {
+            "text": "Page furniture is the second failure mode. Running headers, running footers and page numbers must be detected and excluded from the body stream, otherwise they leak into sentences at every page boundary and inflate the extracted character count.",
+            "page": 2,
+            "bbox": [
+              56.8,
+              172.49,
+              292.88,
+              236.56
+            ],
+            "lines": 5,
+            "size": 10.0
+          }
+        ]
+      },
+      {
+        "index": 1,
+        "level": 1,
+        "number": "2",
+        "title": "Method",
+        "page": 2,
+        "bbox": [
+          56.8,
+          248.81,
+          105.75,
+          262.09
+        ],
+        "char_count": 406,
+        "paragraphs": [
+          {
+            "text": "We model each page as a set of text runs with bounding boxes. Runs are grouped into lines by vertical overlap, lines into blocks by horizontal adjacency, and blocks into column bands by the horizontal gap histogram. The residual entropy of the coefficient vector α is reported in equation (1), where λ denotes the regularisation weight.",
+            "page": 2,
+            "bbox": [
+              56.8,
+              274.59,
+              286.27,
+              351.91
+            ],
+            "lines": 6,
+            "size": 10.0
+          },
+          {
+            "text": "Parameter Value Column count 2 Gutter width 12.5 Regularisation λ 0.03",
+            "page": 2,
+            "bbox": [
+              56.8,
+              459.49,
+              247.97,
+              506.71
+            ],
+            "lines": 4,
+            "size": 10.0
+          }
+        ]
+      },
+      {
+        "index": 2,
+        "level": 1,
+        "number": "3",
+        "title": "Results",
+        "page": 2,
+        "bbox": [
+          56.8,
+          531.01,
+          103.1,
+          544.29
+        ],
+        "char_count": 399,
+        "paragraphs": [
+          {
+            "text": "The parser recovers 98.7% of body characters on the synthetic corpus. Figure 1 shows the recovery rate as a function of page skew, and the curve stays flat up to two degrees.",
+            "page": 2,
+            "bbox": [
+              56.8,
+              556.79,
+              282.63,
+              607.61
+            ],
+            "lines": 4,
+            "size": 10.0
+          },
+          {
+            "text": "Two residual errors remain: hyphenated line breaks inside long compounds, and superscript citation markers that are typeset as separate runs. Both are recoverable with a dictionary pass and a font-size threshold respectively.",
+            "page": 2,
+            "bbox": [
+              56.8,
+              641.69,
+              288.97,
+              692.51
+            ],
+            "lines": 4,
+            "size": 10.0
+          }
+        ]
+      },
+      {
+        "index": 3,
+        "level": 1,
+        "number": "4",
+        "title": "Conclusion",
+        "page": 2,
+        "bbox": [
+          56.8,
+          704.76,
+          123.08,
+          718.04
+        ],
+        "char_count": 0,
+        "paragraphs": []
+      },
+      {
+        "index": 4,
+        "level": 2,
+        "number": null,
+        "title": "Column-aware ordering plus furniture removal is sufficient",
+        "page": 2,
+        "bbox": [
+          316.1,
+          57.14,
+          553.0,
+          68.21
+        ],
+        "char_count": 108,
+        "paragraphs": [
+          {
+            "text": "for a large class of two-column scientific PDFs, and the same machinery generalises to three-column layouts.",
+            "page": 2,
+            "bbox": [
+              316.1,
+              70.39,
+              538.57,
+              94.71
+            ],
+            "lines": 2,
+            "size": 10.0
+          }
+        ]
+      },
+      {
+        "index": 5,
+        "level": 1,
+        "number": null,
+        "title": "References",
+        "page": 2,
+        "bbox": [
+          316.1,
+          106.89,
+          360.44,
+          117.96
+        ],
+        "char_count": 0,
+        "paragraphs": []
+      }
+    ],
+    "tables": [
+      {
+        "bbox": [
+          56.79999923706055,
+          459.489990234375,
+          247.97000122070312,
+          506.7099914550781
+        ],
+        "rows": [
+          [
+            "Parameter",
+            "Value"
+          ],
+          [
+            "Column count",
+            "2"
+          ],
+          [
+            "Gutter width",
+            "12.5"
+          ],
+          [
+            "Regularisation λ",
+            "0.03"
+          ]
+        ],
+        "header": [
+          "Parameter",
+          "Value"
+        ],
+        "n_rows": 4,
+        "n_cols": 2,
+        "page": 2,
+        "detected_by": "heuristic-rows"
+      }
+    ],
+    "figures": [
+      {
+        "caption": "Figure 1: Character recovery rate versus page skew.",
+        "label": "Figure 1",
+        "page": 2,
+        "bbox": [
+          81.0,
+          619.73,
+          271.76,
+          629.69
+        ],
+        "block": 14
+      }
+    ],
+    "equations": [
+      {
+        "text": "E(α) = Σᵢ ‖yᵢ − Xᵢα‖² + λ‖α‖₁ (1)",
+        "number": "1",
+        "page": 2,
+        "bbox": [
+          101.7,
+          364.09,
+          251.15,
+          375.16
+        ],
+        "block": 8
+      }
+    ],
+    "references": [
+      {
+        "text": "[1] Author A. A synthetic reference about PDF parsing. J. Test, 2024.",
+        "page": 2,
+        "bbox": [
+          330.25,
+          130.14,
+          552.77,
+          154.46
+        ],
+        "block": 20
+      },
+      {
+        "text": "[2] Author B. Reading order restoration. Proc. Synth., 2023.",
+        "page": 2,
+        "bbox": [
+          330.25,
+          166.64,
+          545.6,
+          190.96
+        ],
+        "block": 21
+      }
+    ],
+    "summary": null
+  },
+  "uncertainty": [
+    {
+      "field": "summary",
+      "reason": "no deterministic extractor for this field; left null instead of guessing"
+    },
+    {
+      "field": "summary",
+      "reason": "no deterministic extractor for this field; left null instead of guessing"
+    }
+  ],
+  "notes": [],
+  "change_records": [
+    {
+      "at": "2026-12-06T00:25:05+0800",
+      "change": "initial extraction",
+      "detail": "2 pages, backend=pymupdf, 2051 chars"
+    }
+  ],
+  "runtime_seconds": 0.12,
+  "_comment": "Illustrative output. Produced from a synthetic two-column probe document shipped with the development notes; it shows the shape and evidence fields, not a result for any official case."
+}

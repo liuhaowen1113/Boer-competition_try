@@ -1,0 +1,19 @@
+{
+  "_comment": "Illustrative input only. Not an official test case and not an answer key.",
+  "case_id": "demo-2col",
+  "task": "Parse the attached paper into sections, tables and captions, with page-level evidence.",
+  "files": {
+    "paper": "demo-2col.pdf"
+  },
+  "output_contract": {
+    "title": "string, the paper title as printed",
+    "authors": "string, the author line as printed",
+    "abstract": "string, the abstract text",
+    "sections": "array of {level, number, title, page, bbox, paragraphs[{text, page, bbox}]}",
+    "tables": "array of {page, bbox, rows, header, n_rows, n_cols}",
+    "figures": "array of {label, caption, page, bbox}",
+    "equations": "array of {number, text, page, bbox}",
+    "references": "array of {text, page, bbox}",
+    "summary": "string, a short summary written by the agent"
+  }
+}
